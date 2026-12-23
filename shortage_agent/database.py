@@ -79,10 +79,25 @@ CREATE TABLE IF NOT EXISTS proposals (
     input_tokens   INTEGER NOT NULL,
     output_tokens  INTEGER NOT NULL
 );
+
+-- The decision log. One decision per proposal.
+CREATE TABLE IF NOT EXISTS decisions (
+    decision_id    INTEGER PRIMARY KEY,
+    time           TEXT NOT NULL,
+    reviewer       TEXT NOT NULL CHECK (TRIM(reviewer) <> ''),
+    proposal_id    INTEGER NOT NULL UNIQUE REFERENCES proposals (proposal_id),
+    decision       TEXT NOT NULL CHECK (decision IN ('approved', 'edited', 'rejected')),
+    reason         TEXT NOT NULL,
+    message        TEXT,            -- the text as saved in the outbox, if any
+    model          TEXT NOT NULL,
+    input_tokens   INTEGER NOT NULL,
+    output_tokens  INTEGER NOT NULL,
+    CHECK (decision = 'approved' OR TRIM(reason) <> '')
+);
 """
 
 # These tables only get new rows. SQLite itself refuses to change or delete one.
-APPEND_ONLY_TABLES = ("runs", "steps", "proposals")
+APPEND_ONLY_TABLES = ("runs", "steps", "proposals", "decisions")
 
 APPEND_ONLY_TRIGGER = """
 CREATE TRIGGER IF NOT EXISTS {table}_no_{action} BEFORE {action} ON {table}

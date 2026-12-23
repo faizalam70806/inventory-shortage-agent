@@ -1,4 +1,4 @@
-"""Saves runs, steps and proposals."""
+"""Saves and reads runs, steps, proposals and decisions."""
 import json
 from datetime import datetime, timezone
 
@@ -35,3 +35,26 @@ def latest_run(db):
 def run_proposals(db, run_id):
     return db.execute("SELECT * FROM proposals WHERE run_id = ? ORDER BY proposal_id",
                       (run_id,)).fetchall()
+
+
+def waiting_proposals(db):
+    """Proposals of the latest run that a person still has to decide on."""
+    return db.execute("""
+        SELECT proposals.*, runs.model
+        FROM proposals
+        JOIN runs ON runs.run_id = proposals.run_id
+        LEFT JOIN decisions ON decisions.proposal_id = proposals.proposal_id
+        WHERE proposals.run_id = (SELECT MAX(run_id) FROM runs)
+          AND proposals.action <> 'manual'
+          AND decisions.decision_id IS NULL
+        ORDER BY proposals.proposal_id
+    """).fetchall()
+
+
+def decision_log(db):
+    return db.execute("""
+        SELECT decisions.*, proposals.action, proposals.company, proposals.item,
+               proposals.po, proposals.line
+        FROM decisions JOIN proposals ON proposals.proposal_id = decisions.proposal_id
+        ORDER BY decisions.decision_id
+    """).fetchall()
