@@ -187,9 +187,10 @@ Every tool call, reply and failed check is saved. SQLite triggers stop rows in t
 **AI mode has not been run live yet.** It is tested only with a scripted fake client, without a network connection. A live run costs money, so the command asks before it starts.
 
 ```bash
-pip install -r requirements-ai.txt
+python3 -m venv .venv
+.venv/bin/pip install -r requirements-ai.txt
 ant auth login   # or set ANTHROPIC_API_KEY, ant CLI: https://platform.claude.com/docs/en/cli-sdks-libraries/cli/quickstart
-python3 -m shortage_agent plan --ai
+.venv/bin/python -m shortage_agent plan --ai
 python3 -m shortage_agent score
 ```
 
