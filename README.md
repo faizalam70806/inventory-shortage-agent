@@ -1,8 +1,16 @@
 # Inventory Shortage Agent
 
-A small Python agent that finds items about to run out of stock, works out whether a purchase order is the cause, and drafts a message asking the vendor for faster delivery. A person approves every message, and nothing is ever sent.
+A small Python agent that finds items about to run out of stock, works out whether a purchase order is the cause, and drafts a message asking the vendor for faster delivery.
 
-All data here is synthetic. This is a portfolio project, and it makes no claims about business results.
+![Eight items that run short between 26 December and 5 January. For five of them the agent proposes to expedite a purchase order line, and three go to the planner](docs/shortages.png)
+
+**Result:** 8 of 13 items run short within 30 days, and the offline rules match all 8 answers worked out by hand. They were written for these eight cases, so this shows that the parts work together, not that the rules are clever. AI mode has not been run live yet.
+
+```bash
+python3 -m shortage_agent demo
+```
+
+You need Python 3.12 and nothing else. A person approves every message, and nothing is ever sent. All data here is synthetic. This is a portfolio project, and it makes no claims about business results.
 
 ## The problem
 

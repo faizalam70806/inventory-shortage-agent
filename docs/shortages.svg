@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="560" viewBox="0 0 1200 560" role="img">
+<title>Items that run short within 30 days, with the proposal for each</title>
+<rect x="0" y="0" width="1200" height="560" rx="22" fill="#0B53CE"/>
+<text x="48" y="70" font-family="Inter" font-style="normal" font-weight="800" font-size="36" fill="#F9FBFF" text-anchor="start">8 of 13 items run short within 30 days</text>
+<text x="48" y="106" font-family="Inter" font-style="normal" font-weight="500" font-size="20" fill="#D5E3FB" text-anchor="start">Stock projected from 18 December 2026, synthetic data. A person approves every vendor message.</text>
+<text x="794" y="150" font-family="Inter" font-style="normal" font-weight="600" font-size="18" fill="#98B9F2" text-anchor="start">Short on</text>
+<text x="900" y="150" font-family="Inter" font-style="normal" font-weight="600" font-size="18" fill="#98B9F2" text-anchor="start">Proposal</text>
+<text x="254" y="150" font-family="Inter" font-style="normal" font-weight="600" font-size="18" fill="#98B9F2" text-anchor="start">18 Dec</text>
+<text x="738" y="150" font-family="Inter" font-style="normal" font-weight="600" font-size="18" fill="#98B9F2" text-anchor="end">16 Jan</text>
+<text x="48" y="191" font-family="Inter" font-style="normal" font-weight="700" font-size="21" fill="#F9FBFF" text-anchor="start">FILTER-02</text>
+<text x="166" y="191" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#98B9F2" text-anchor="start">DEMF</text>
+<path d="M262 184L374.966 184" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M409.103 184L730 184" stroke="#98B9F2" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<circle cx="262" cy="184" r="8" fill="#F9FBFF"/>
+<circle cx="391.103" cy="184" r="11" fill="#E9BA36"/>
+<text x="794" y="191" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="start">26 Dec</text>
+<text x="900" y="191" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#D5E3FB" text-anchor="start">Escalate to the planner</text>
+<text x="48" y="234" font-family="Inter" font-style="normal" font-weight="700" font-size="21" fill="#F9FBFF" text-anchor="start">ADH-11</text>
+<text x="166" y="234" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#98B9F2" text-anchor="start">USMF</text>
+<path d="M262 227L407.241 227" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M441.379 227L730 227" stroke="#98B9F2" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<circle cx="262" cy="227" r="8" fill="#F9FBFF"/>
+<circle cx="423.379" cy="227" r="11" fill="#E9BA36"/>
+<text x="794" y="234" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="start">28 Dec</text>
+<text x="900" y="234" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#F9FBFF" text-anchor="start">Expedite PO-51002 line 1</text>
+<text x="48" y="277" font-family="Inter" font-style="normal" font-weight="700" font-size="21" fill="#F9FBFF" text-anchor="start">BELT-10</text>
+<text x="166" y="277" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#98B9F2" text-anchor="start">USMF</text>
+<path d="M262 270L439.517 270" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M473.655 270L730 270" stroke="#98B9F2" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<circle cx="262" cy="270" r="8" fill="#F9FBFF"/>
+<circle cx="455.655" cy="270" r="11" fill="#E9BA36"/>
+<text x="794" y="277" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="start">30 Dec</text>
+<text x="900" y="277" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#D5E3FB" text-anchor="start">Escalate to the planner</text>
+<text x="48" y="320" font-family="Inter" font-style="normal" font-weight="700" font-size="21" fill="#F9FBFF" text-anchor="start">PUMP-3</text>
+<text x="166" y="320" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#98B9F2" text-anchor="start">USMF</text>
+<path d="M262 313L471.793 313" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M505.931 313L576.759 313" stroke="#98B9F2" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<path d="M584.759 313L730 313" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<circle cx="262" cy="313" r="8" fill="#F9FBFF"/>
+<circle cx="487.931" cy="313" r="11" fill="#E9BA36"/>
+<text x="794" y="320" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="start">1 Jan</text>
+<text x="900" y="320" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#F9FBFF" text-anchor="start">Expedite PO-51009 line 1</text>
+<text x="48" y="363" font-family="Inter" font-style="normal" font-weight="700" font-size="21" fill="#F9FBFF" text-anchor="start">SEAL-45</text>
+<text x="166" y="363" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#98B9F2" text-anchor="start">DEMF</text>
+<path d="M262 356L487.931 356" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M522.069 356L730 356" stroke="#98B9F2" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<circle cx="262" cy="356" r="8" fill="#F9FBFF"/>
+<circle cx="504.069" cy="356" r="11" fill="#E9BA36"/>
+<text x="794" y="363" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="start">2 Jan</text>
+<text x="900" y="363" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#D5E3FB" text-anchor="start">Escalate to the planner</text>
+<text x="48" y="406" font-family="Inter" font-style="normal" font-weight="700" font-size="21" fill="#F9FBFF" text-anchor="start">SEAL-45</text>
+<text x="166" y="406" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#98B9F2" text-anchor="start">USMF</text>
+<path d="M262 399L487.931 399" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M522.069 399L730 399" stroke="#98B9F2" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<circle cx="262" cy="399" r="8" fill="#F9FBFF"/>
+<circle cx="504.069" cy="399" r="11" fill="#E9BA36"/>
+<text x="794" y="406" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="start">2 Jan</text>
+<text x="900" y="406" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#F9FBFF" text-anchor="start">Expedite PO-51001 line 2</text>
+<text x="48" y="449" font-family="Inter" font-style="normal" font-weight="700" font-size="21" fill="#F9FBFF" text-anchor="start">OIL-20</text>
+<text x="166" y="449" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#98B9F2" text-anchor="start">USMF</text>
+<path d="M262 442L504.069 442" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M538.207 442L730 442" stroke="#98B9F2" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<circle cx="262" cy="442" r="8" fill="#F9FBFF"/>
+<circle cx="520.207" cy="442" r="11" fill="#E9BA36"/>
+<text x="794" y="449" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="start">3 Jan</text>
+<text x="900" y="449" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#F9FBFF" text-anchor="start">Expedite PO-51007 line 1</text>
+<text x="48" y="492" font-family="Inter" font-style="normal" font-weight="700" font-size="21" fill="#F9FBFF" text-anchor="start">MTR-3PH</text>
+<text x="166" y="492" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#98B9F2" text-anchor="start">USMF</text>
+<path d="M262 485L536.345 485" stroke="#F9FBFF" stroke-width="6" fill="none"/>
+<path d="M570.483 485L730 485" stroke="#98B9F2" stroke-width="5" fill="none" stroke-dasharray="3 15" stroke-linecap="round"/>
+<circle cx="262" cy="485" r="8" fill="#F9FBFF"/>
+<circle cx="552.483" cy="485" r="11" fill="#E9BA36"/>
+<text x="794" y="492" font-family="Inter" font-style="normal" font-weight="700" font-size="20" fill="#E9BA36" text-anchor="start">5 Jan</text>
+<text x="900" y="492" font-family="Inter" font-style="normal" font-weight="600" font-size="20" fill="#F9FBFF" text-anchor="start">Expedite PO-51004 line 1</text>
+<text x="48" y="534" font-family="Inter" font-style="normal" font-weight="500" font-size="18" fill="#D5E3FB" text-anchor="start">Solid line: in stock. Dotted line: below zero.</text>
+</svg>
