@@ -3,7 +3,8 @@ import argparse
 import sys
 
 from .agent import run_agent
-from .config import HORIZON_DAYS, PROJECT_DIR, TODAY
+from .ai_planner import AiPlanner
+from .config import HORIZON_DAYS, MODEL, PROJECT_DIR, TODAY
 from .database import load_data, open_database, open_read_only
 from .demo import fresh_demo_dir, scripted_ask
 from .offline_planner import OfflinePlanner
@@ -75,6 +76,28 @@ def make_plan(db, folder, planner):
         read_db.close()
 
 
+def make_ai_plan(db, folder):
+    """Calls the paid API, so it asks first. An API error stops the run."""
+    try:
+        import anthropic  # only needed here, so offline mode runs without it
+    except ImportError:
+        sys.exit("AI mode needs the Anthropic SDK: pip install -r requirements-ai.txt")
+    answer = input(f"This calls the paid Claude API ({MODEL}) for every at-risk item. "
+                   "Continue? [y/n] ")
+    if answer.strip().lower() != "y":
+        sys.exit("Stopped. No API call was made.")
+    try:
+        make_plan(db, folder, AiPlanner(anthropic.Anthropic()))
+    except anthropic.AuthenticationError:
+        sys.exit("The API did not accept your sign-in or key. See the README, AI mode.")
+    except anthropic.RateLimitError:
+        sys.exit("Rate limit reached. Try again later.")
+    except anthropic.APIStatusError as error:
+        sys.exit(f"The API returned an error ({error.status_code}): {error.message}")
+    except anthropic.APIConnectionError:
+        sys.exit("Could not reach the API. Check the internet connection.")
+
+
 def run_demo():
     folder = fresh_demo_dir()
     db = open_database(folder / "agent.db")
@@ -98,7 +121,8 @@ def read_arguments(argv):
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("demo", help="run the whole offline flow with scripted answers")
     commands.add_parser("stock", help="show projected stock and flagged orders")
-    commands.add_parser("plan", help="make one proposal for each at-risk item")
+    plan = commands.add_parser("plan", help="make one proposal for each at-risk item")
+    plan.add_argument("--ai", action="store_true", help="use Claude (paid) instead of the rules")
     review = commands.add_parser("review", help="approve, edit or reject the proposals")
     review.add_argument("--reviewer", help="your name for the decision log")
     commands.add_parser("log", help="show the decision log")
@@ -117,7 +141,10 @@ def main(argv=None, folder=PROJECT_DIR):
 
     db = open_database(folder / "agent.db")
     if arguments.command == "plan":
-        make_plan(db, folder, OfflinePlanner())
+        if arguments.ai:
+            make_ai_plan(db, folder)
+        else:
+            make_plan(db, folder, OfflinePlanner())
         return show_run(db)
     if latest_run(db) is None:
         sys.exit("There is no plan yet. Run: python3 -m shortage_agent plan")

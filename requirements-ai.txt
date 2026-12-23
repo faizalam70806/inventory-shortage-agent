@@ -1,0 +1,2 @@
+# Only for AI mode. The offline mode and the tests need nothing installed.
+anthropic>=2,<3
