@@ -1,0 +1,9 @@
+company,item,action,po,line,why
+DEMF,FILTER-02,escalate,,,4 + 6 = 10 but 30 days need 15
+USMF,ADH-11,expedite,PO-51002,1,22.5 + 50 = 72.5 covers 67.5; the order is overdue
+USMF,BELT-10,escalate,,,the only order is canceled
+USMF,PUMP-3,expedite,PO-51009,1,70 + 120 = 190 covers 150; the order comes after stock runs out
+DEMF,SEAL-45,escalate,,,no DEMF order; the USMF order for this item does not count
+USMF,SEAL-45,expedite,PO-51001,2,45 + 60 = 105 covers 90; the order is overdue
+USMF,OIL-20,expedite,PO-51007,1,64 + 100 = 164 covers 120; the order has no due date
+USMF,MTR-3PH,expedite,PO-51004,1,36 + 80 = 116 covers 60; the other order adds only 10

@@ -1,6 +1,7 @@
 """Creates the SQLite database and loads the CSV files into it."""
 import csv
 import sqlite3
+from pathlib import Path
 
 from .config import DATA_DIR
 from .quantities import to_thousandths
@@ -41,6 +42,51 @@ SELECT company, po, line, vendor, item, unit,
        COALESCE(confirmed, requested) AS due_date
 FROM order_lines
 WHERE status = 'Backorder' AND ordered > received;
+
+-- One row each time the agent works through all at-risk items.
+CREATE TABLE IF NOT EXISTS runs (
+    run_id      INTEGER PRIMARY KEY,
+    started_at  TEXT NOT NULL,
+    mode        TEXT NOT NULL,      -- offline or ai
+    model       TEXT NOT NULL
+);
+
+-- Every tool call, tool result, proposal and failed check, in order.
+CREATE TABLE IF NOT EXISTS steps (
+    step_id  INTEGER PRIMARY KEY,
+    run_id   INTEGER NOT NULL REFERENCES runs (run_id),
+    company  TEXT NOT NULL,
+    item     TEXT NOT NULL,
+    time     TEXT NOT NULL,
+    kind     TEXT NOT NULL,
+    detail   TEXT NOT NULL          -- JSON
+);
+
+CREATE TABLE IF NOT EXISTS proposals (
+    proposal_id    INTEGER PRIMARY KEY,
+    run_id         INTEGER NOT NULL REFERENCES runs (run_id),
+    company        TEXT NOT NULL,
+    item           TEXT NOT NULL,
+    action         TEXT NOT NULL CHECK (action IN ('expedite', 'escalate', 'manual')),
+    attempts       INTEGER NOT NULL,
+    vendor         TEXT,
+    po             TEXT,
+    line           INTEGER,
+    quantity       INTEGER,         -- thousandths
+    needed_by      TEXT,
+    reason         TEXT NOT NULL,
+    message        TEXT,
+    input_tokens   INTEGER NOT NULL,
+    output_tokens  INTEGER NOT NULL
+);
+"""
+
+# These tables only get new rows. SQLite itself refuses to change or delete one.
+APPEND_ONLY_TABLES = ("runs", "steps", "proposals")
+
+APPEND_ONLY_TRIGGER = """
+CREATE TRIGGER IF NOT EXISTS {table}_no_{action} BEFORE {action} ON {table}
+BEGIN SELECT RAISE(ABORT, '{table} only gets new rows'); END;
 """
 
 
@@ -49,6 +95,16 @@ def open_database(path):
     db = sqlite3.connect(path)
     db.row_factory = sqlite3.Row
     db.executescript(SCHEMA)
+    for table in APPEND_ONLY_TABLES:
+        for action in ("update", "delete"):
+            db.executescript(APPEND_ONLY_TRIGGER.format(table=table, action=action))
+    return db
+
+
+def open_read_only(path):
+    """A second connection for the agent. SQLite refuses every write on it."""
+    db = sqlite3.connect(Path(path).resolve().as_uri() + "?mode=ro", uri=True)
+    db.row_factory = sqlite3.Row
     return db
 
 

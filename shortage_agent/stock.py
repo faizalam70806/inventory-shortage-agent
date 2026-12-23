@@ -127,3 +127,25 @@ def find_flagged_lines(db):
         ORDER BY company, po, line
     """, (TODAY.isoformat(),))
     return [dict(row, date_status=date_status(row["due_date"])) for row in rows]
+
+
+def find_open_line(db, company, po, line):
+    """One open order line, or None."""
+    row = db.execute("SELECT * FROM open_lines WHERE company = ? AND po = ? AND line = ?",
+                     (company, po, line)).fetchone()
+    return dict(row, date_status=date_status(row["due_date"])) if row else None
+
+
+def find_lines_that_prevent(db, company, item):
+    """Open lines that would prevent the shortage on their own.
+
+    Each line is tried in full on the first day stock runs short. No other date
+    or quantity can do better: an earlier arrival changes only days that are
+    already fine, and a later or smaller one leaves less stock.
+    """
+    needed_by = date.fromisoformat(project_item(db, company, item).shortage_date)
+    return [
+        line for line in find_open_lines(db, company, item)
+        if project_item(db, company, item, Move(line["po"], line["line"], needed_by,
+                                                line["open_quantity"])).shortage_date is None
+    ]
