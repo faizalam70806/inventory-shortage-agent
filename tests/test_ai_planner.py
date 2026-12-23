@@ -1,9 +1,12 @@
 """AI mode with a scripted fake client: no network, no SDK and no API key."""
 import copy
 import json
+import sys
 import unittest
 from types import SimpleNamespace
+from unittest import mock
 
+from shortage_agent.__main__ import main
 from shortage_agent.agent import plan_item
 from shortage_agent.ai_planner import SYSTEM_PROMPT, TOOL_DEFINITIONS, AiPlanner
 from shortage_agent.config import MAX_TOOL_ROUNDS, MODEL
@@ -131,6 +134,14 @@ class AiPlannerTest(DatabaseTest):
         saved = self.plan(reply(text("I would expedite."), stop_reason="end_turn"), submit())
         self.assertEqual(saved["action"], "expedite")
         self.assertIn("submit_expedite", self.client.requests[1]["messages"][-1]["content"])
+
+    def test_without_a_sign_in_nothing_starts(self):
+        client = SimpleNamespace(api_key=None, auth_token=None, credentials=None)
+        fake_sdk = SimpleNamespace(Anthropic=lambda: client)
+        with mock.patch.dict(sys.modules, anthropic=fake_sdk):
+            with self.assertRaisesRegex(SystemExit, "No API sign-in"):
+                main(["plan", "--ai"], folder=self.folder)
+        self.assertEqual(self.db.execute("SELECT COUNT(*) FROM runs").fetchone()[0], 0)
 
     def test_prompt_and_tools_match_the_code(self):
         # PUMP-3 has a due date, so every placeholder is available for it.

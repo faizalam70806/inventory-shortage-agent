@@ -82,12 +82,15 @@ def make_ai_plan(db, folder):
         import anthropic  # only needed here, so offline mode runs without it
     except ImportError:
         sys.exit("AI mode needs the Anthropic SDK: pip install -r requirements-ai.txt")
+    client = anthropic.Anthropic()
+    if not (client.api_key or client.auth_token or client.credentials):
+        sys.exit("No API sign-in or key found. See the README, AI mode. No API call was made.")
     answer = input(f"This calls the paid Claude API ({MODEL}) for every at-risk item. "
                    "Continue? [y/n] ")
     if answer.strip().lower() != "y":
         sys.exit("Stopped. No API call was made.")
     try:
-        make_plan(db, folder, AiPlanner(anthropic.Anthropic()))
+        make_plan(db, folder, AiPlanner(client))
     except anthropic.AuthenticationError:
         sys.exit("The API did not accept your sign-in or key. See the README, AI mode.")
     except anthropic.RateLimitError:
